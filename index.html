@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculator</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a3234">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="calc"><output id="scr">0</output></div>
+<div id="ring"><h1>Mummy</h1><p id="rs">Incoming call…</p><button class="a" onclick="answer()">उठाएँ</button><button class="r" onclick="hang()">काटें</button></div>
+<h2>Saheli AI</h2><select id="lang" aria-label="Language"></select><div id="st">तैयार हूँ।</div>
+
+<section id="home" class="on">
+<button id="sos" onclick="sos()">SOS</button>
+<button id="stop" class="a" onclick="stopSOS()">मैं सुरक्षित हूँ (PIN)</button>
+<button id="cx" class="r" onclick="cancel()">रद्द करें (काउंटडाउन)</button><div id="send"></div><p id="ns"></p>
+<div class="grid"><button onclick="voice()">"सहेली बचाओ" सुनना शुरू करें</button>
+<button onclick="shakeOn()">हिलाने वाला अलर्ट चालू करें</button>
+<button onclick="siren()">सायरन चालू / बंद</button>
+<button onclick="setTimeout(ring,5000);say('5 second mein call aayegi')">नकली कॉल</button></div>
+<p><a href="tel:112">112</a> · <a href="tel:181">181 Mahila</a> · <a href="tel:1098">1098 Bachche</a> · <a href="tel:14416">14416 Tele-MANAS</a></p>
+
+<details><summary>सहेली हेल्पर</summary><input id="ask" placeholder="अपनी परेशानी लिखें"><button onclick="help()">पूछें</button><p id="ans"></p></details></section>
+<section id="safar">
+<div id="map"></div>
+<button onclick="places()">पास की पुलिस, अस्पताल, बाज़ार</button>
+<input id="dest" placeholder="कहाँ जाना है?"><button onclick="route()">सुरक्षित रास्ता दिखाएँ</button>
+<button onclick="report()">इस जगह को असुरक्षित बताएँ</button>
+<button onclick="deadZone()">यहाँ नेटवर्क कमज़ोर है</button>
+<input id="mins" type="number" min="1" value="15" aria-label="Check-in minutes"><button class="a" onclick="checkin()">चेक-इन टाइमर शुरू</button><button onclick="clearTimeout(timer);timer=0;say('Check-in ho gaya')">मैं पहुँच गई</button>
+<button onclick="pact()">सफ़र पैक्ट: परिवार को बताएँ</button>
+<label>गाड़ी की नंबर प्लेट की फोटो<input type="file" accept="image/*" capture="environment" onchange="plate(this.files[0])"></label>
+</section>
+
+<section id="cyber">
+<details open><summary>ब्लैकमेल हो रहा है?</summary><p>Ghabraiye mat, galti aapki nahi hai. 1) Paise ya aur photo mat bhejein. 2) Chat delete na karein, screenshot lein. 3) Kisi bharosemand ko batayein. 4) <a href="tel:1930">1930</a> ya <a href="https://cybercrime.gov.in" target="_blank">cybercrime.gov.in</a> par report karein. Photo hatane ke liye: <a href="https://stopncii.org" target="_blank">StopNCII (18+)</a>, <a href="https://takeitdown.ncmec.org" target="_blank">Take It Down (under 18)</a>.</p></details>
+<details><summary>मैसेज या लिंक जाँच</summary><textarea id="msg" rows="3" placeholder="Message ya link paste karein"></textarea><button onclick="check()">जाँचें</button></details>
+<details><summary>फोटो जाँच</summary><input type="file" accept="image/*" onchange="photo(this.files[0])"><p>Photo phone se bahar nahi jaati. Ye sirf guidance hai, proof nahi.</p></details>
+<details><summary>शिकायत का ड्राफ़्ट</summary><textarea id="what" rows="3" placeholder="Kya hua, kab, kis account se?"></textarea><button onclick="draft()">ड्राफ़्ट बनाएँ</button><textarea id="out" rows="8"></textarea></details>
+<details><summary>Fake profile report kaise karein</summary><p>Profile ka link aur screenshot save karein → profile par ⋮ → Report → "Pretending to be someone" → phir cybercrime.gov.in par complaint.</p></details>
+<details><summary>आपके अधिकार</summary><p>Zero FIR: kisi bhi police station mein FIR likhwa sakti hain. Mahila ka bayaan mahila adhikari likhe. Pehchaan gupt rakhne ka adhikar hai.</p></details>
+<details><summary>Family code word (voice-clone scam)</summary><input id="code" placeholder="Code word" onchange="save('code',this.value)"><p>Paise maangne wali call par pehle code word poochein.</p></details>
+</section>
+
+<section id="set">
+<p><b>3 trusted contacts</b> (10 digit number)</p>
+<input class="c" type="tel"><input class="c" type="tel"><input class="c" type="tel">
+<label><input type="checkbox" id="ok" style="width:auto"> Inki sehmati li hai</label>
+<input id="pin" type="password" inputmode="numeric" placeholder="Secret PIN (default 1234)"><input id="dpin" type="password" inputmode="numeric" placeholder="Duress PIN (default 9999)">
+<button class="a" onclick="saveSet()">सेव करें</button>
+<label><input type="checkbox" id="practice" style="width:auto"> Practice mode (koi asli alert nahi)</label>
+<button onclick="evidence()">सेव सबूत देखें</button><div id="ev"></div>
+<details><summary>Madad card</summary><input class="mc" placeholder="Name"><input class="mc" placeholder="Blood group"><input class="mc" placeholder="Note / address"><button onclick="card()">Show card</button></details>
+<details><summary>Caller code check</summary><input id="said" placeholder="Code word?"><button onclick="caller()">Check</button></details><button onclick="pocket()">पॉकेट मोड (काली स्क्रीन)</button>
+<label><input type="checkbox" id="spk" style="width:auto"> SOS पर बोलने वाला अलार्म</label>
+<label><input type="checkbox" id="snapon" style="width:auto" onchange="this.checked&&camOK()"> SOS पर सामने वाले कैमरे से फोटो</label>
+<p>अपने-आप अलर्ट: contacts "ntfy" app में ये चैनल subscribe करें:<br><b id="ch"></b></p>
+<button class="r" onclick="idb('readwrite',s=>s.clear());$('ev').textContent='';say('Saara evidence delete ho gaya')">सबूत मिटाएँ</button>
+</section>
+<nav><button onclick="tab('home')">SOS</button><button onclick="tab('safar')">सफ़र</button><button onclick="tab('cyber')">साइबर</button><button onclick="tab('set')">सेटिंग</button><button onclick="$('calc').style.display='grid'">Lock</button></nav>
+
+<script src="config.js"></script><script src="app.js"></script></body></html>

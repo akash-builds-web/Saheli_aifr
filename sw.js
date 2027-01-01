@@ -1,0 +1,3 @@
+const C='v28',F=['./','index.html','style.css','app.js','config.js','manifest.json','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
+self.oninstall=e=>e.waitUntil(caches.open(C).then(c=>Promise.allSettled(F.map(f=>c.add(f)))));
+self.onfetch=e=>{const u=e.request.url;if(e.request.method=='GET'&&(u.startsWith(location.origin)||u.includes('cdnjs')))e.respondWith(fetch(e.request).then(r=>{const x=r.clone();caches.open(C).then(c=>c.put(e.request,x));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))};

@@ -1,3 +1,2 @@
-// Dono URL quotes ke andar paste karein
-const MAIL_URL = '';  // Google Apps Script /exec URL
-const AI_URL = '';    // Cloudflare Worker URL
+const MAIL_URL = '';  https://script.google.com/macros/s/AKfycbyrp4m0tGdJfj3wS3QbNZLP5rWlv4ZgzQw5hdJBUUZmnOe5a3SNOYv9A4oviy
+const AI_URL = '';    https://saheli-ai.nirbhaya-x.workers.dev/
